@@ -1,0 +1,41 @@
+{
+  "name": "@webhookcobalt/webhook-manager-panel",
+  "version": "1.0.0",
+  "description": "Operate live machines with WebhookCobalt Node \u2014 Webhook Manager Panel featuring Node.js control plane, local agent, websocket telemetry, and full module coverage for automation and integrations. \u2014 RBAC + audit trail designed for Webhook Manager Panel teams (fleet edition).",
+  "private": true,
+  "type": "commonjs",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "agent": "node server/agent/collector.js",
+    "dev": "node --watch server/index.js",
+    "install:agent": "node scripts/install-agent.js",
+    "doctor": "node scripts/doctor.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.4",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "node-cron": "^3.0.3",
+    "systeminformation": "^5.23.5",
+    "uuid": "^11.0.3",
+    "ws": "^8.18.0",
+    "yaml": "^2.6.1"
+  },
+  "optionalDependencies": {
+    "dockerode": "^4.0.2",
+    "ssh2": "^1.16.0"
+  }
+}

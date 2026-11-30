@@ -1,0 +1,15 @@
+services:
+  panel:
+    image: node:20-bookworm
+    working_dir: /app
+    command: bash -lc "npm install && npm start"
+    ports:
+      - "4625:4625"
+    environment:
+      - PORT=4625
+      - HOST=0.0.0.0
+      - ALLOW_PRIVILEGED=false
+    volumes:
+      - ./:/app
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped

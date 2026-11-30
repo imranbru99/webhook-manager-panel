@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= brand %> Console</title>
+  <link rel="stylesheet" href="/public/css/panel.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="/public/js/console.js"></script>
+</head>
+<body class="app" x-data="panelConsole()" x-init="boot()">
+  <div class="shell" x-show="!token">
+    <form class="login" @submit.prevent="login">
+      <h1><%= brand %></h1>
+      <p><%= panel %> · live console</p>
+      <label>Email<input type="email" x-model="email" required /></label>
+      <label>Password<input type="password" x-model="password" required /></label>
+      <button class="btn primary" type="submit">Sign in</button>
+      <p class="hint">Default: admin@example.com / password</p>
+      <p class="error" x-text="error"></p>
+    </form>
+  </div>
+
+  <div class="shell" x-show="token" x-cloak>
+    <aside class="sidebar">
+      <div class="brand"><%= brand %></div>
+      <p class="panel-name"><%= panel %></p>
+      <nav>
+        <template x-for="m in modules" :key="m.id">
+          <button type="button" @click="selectModule(m.id)" :class="{ active: module === m.id }">
+            <span x-text="m.id"></span>
+            <em x-show="m.primary">★</em>
+          </button>
+        </template>
+      </nav>
+      <button class="btn ghost" @click="logout()">Logout</button>
+    </aside>
+    <main class="main">
+      <header class="main-head">
+        <div>
+          <h2 x-text="module"></h2>
+          <p x-text="overview.hostname + ' · ' + overview.platform"></p>
+        </div>
+        <div class="pills">
+          <span>CPU <strong x-text="fmt(live.cpu && live.cpu.load)"></strong>%</span>
+          <span>RAM <strong x-text="fmt(live.memory && live.memory.percent)"></strong>%</span>
+          <span x-show="overview.privileged">PRIVILEGED</span>
+        </div>
+      </header>
+
+      <section class="grid cards" x-show="module === 'overview'">
+        <article><h3>Open tickets</h3><p x-text="overview.counters && overview.counters.openTickets"></p></article>
+        <article><h3>Servers</h3><p x-text="overview.counters && overview.counters.servers"></p></article>
+        <article><h3>Unpaid invoices</h3><p x-text="overview.counters && overview.counters.unpaidInvoices"></p></article>
+        <article><h3>Primary modules</h3><p x-text="(overview.primaryModules || []).join(', ')"></p></article>
+      </section>
+
+      <section class="panel-card">
+        <div class="row">
+          <h3 x-text="module + ' workspace'"></h3>
+          <button class="btn primary" @click="runAction()">Run module action</button>
+        </div>
+        <pre class="output" x-text="output"></pre>
+      </section>
+
+      <section class="panel-card" x-show="module === 'processes' || module === 'monitoring' || module === 'overview'">
+        <h3>Top processes (live)</h3>
+        <table>
+          <thead><tr><th>PID</th><th>Name</th><th>CPU</th><th>MEM</th></tr></thead>
+          <tbody>
+            <template x-for="p in (live.topProcesses || [])" :key="p.pid">
+              <tr>
+                <td x-text="p.pid"></td>
+                <td x-text="p.name"></td>
+                <td x-text="fmt(p.cpu)"></td>
+                <td x-text="fmt(p.mem)"></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

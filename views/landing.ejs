@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= brand %> · <%= panel %></title>
+  <link rel="stylesheet" href="/public/css/panel.css" />
+</head>
+<body class="landing">
+  <header class="top">
+    <div class="brand"><%= brand %></div>
+    <nav>
+      <a href="/app">Open Console</a>
+      <a href="#modules">Modules</a>
+      <a href="#live">Live Hardware</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><%= panel %></p>
+      <h1><%= brand %></h1>
+      <p class="lede"><%= tagline %></p>
+      <div class="cta">
+        <a class="btn primary" href="/app">Launch control panel</a>
+        <a class="btn ghost" href="#live">Live agent details</a>
+      </div>
+    </section>
+    <section id="live" class="section">
+      <h2>Built for live hardware</h2>
+      <p>System agent, WebSocket metrics, Docker/SSH adapters, firewall/SSL/service hooks — install on the server you manage.</p>
+    </section>
+    <section id="modules" class="section">
+      <h2>Complete module console</h2>
+      <p>Monitoring, security, DNS, mail, databases, backups, files, billing, tickets, API, logs, one-click apps, and more.</p>
+    </section>
+  </main>
+  <footer>© <%= brand %> · Live Webhook Manager Panel</footer>
+</body>
+</html>
